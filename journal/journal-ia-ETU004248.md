@@ -22,19 +22,20 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h30 | ChatGPT | Condition de chevauchement de deux periodes, et requete fermeture | gardee | | Test requete dans la base | c7afe54 |
 | 2 | 12:56 | ChatGPT | Code php de test de disponibilite | gardee |  | | |
 | 3 | 13:20 | ChatGPT | Ce qu'il faut modifier pour integrer la methode qui verifie la disponibilite | modifiee |Changement de la connexion a la base pour le model et test | | 50287c1 |
-| 4 | 14:24 | ChatGPT | Verification d'annulation de reservation et test | modifiee | Calcul de nombre de jour, verification haute saison, verification date | f780b03 |
-| 5 | 15:18 | ChatGPT | Verification de reservation | modifiee | Appel au controleur, ajout de colonne manquant | 8d76a4d |
-| 6 | 15:32 | ChatGPT | Code du script d'occurence | modifiee | Ajout du declare(strict_types=`), l'autoload | |
+| 4 | 14:24 | ChatGPT | Verification d'annulation de reservation et test | modifiee | Calcul de nombre de jour, verification haute saison, verification date | | f780b03 |
+| 5 | 15:18 | ChatGPT | Verification de reservation | modifiee | Appel au controleur, ajout de colonne manquant | Test sur navigateur| 8d76a4d |
+| 6 | 15:32 | ChatGPT | Code du script d'occurence | modifiee | Ajout du declare(strict_types=`), l'autoload | `php concurrence.php` |
 
 
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+L’IA a proposé des noms de colonnes incorrects pour l’annulation. La verification dans schema.sql a permis de les corriger.
+2. Une chose comprise grâce à elle : J’ai compris comment détecter un chevauchement et pourquoi une arrivée le jour d’un départ reste possible.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : 3. Je sais expliquer R15 : BEGIN IMMEDIATE protège la vérification de disponibilité et l’insertion dans une même transaction.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
