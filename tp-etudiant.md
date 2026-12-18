@@ -285,9 +285,16 @@ Autres essais :
 
 **Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
 
+- Le 15 Juillet 2027 s'agit du debut d'une haute saison. Madame Voahangy a mentioner etre plus severe en haute saison, surement a cause du hausse de demandes. 
+
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
 
+- Supprimer la ligne (`DELETE`) serait une erreur car la penalite appliquee et le remboursement effectuer seront perdu.
+
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
+
+- Client A verifie "libre" -> Client B verifie "libre" -> Client A insere -> Client B insere.
+`BEGIN IMMEDIATE` bloque la seconde ecriture avant sa verification puis celui ci detecte la reservation du premier.
 
 ---
 

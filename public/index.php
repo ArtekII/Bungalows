@@ -12,6 +12,8 @@ Flight::set('flight.handle_errors', false);
 use Bungalows\Base;
 use Bungalows\Controllers\ControleurDevis;
 use Bungalows\Controllers\Tarif;
+use Bungalows\Controllers\ControleurAnnulation;
+use Bungalows\Models\Reservation;
 
 date_default_timezone_set('Indian/Antananarivo');
 
@@ -105,6 +107,76 @@ Flight::route('POST /devis', function () {
             'reservable' => true,
         ],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $ctrl = new ControleurAnnulation(Base::ouvrir());
+
+    try {
+        $resultat = $ctrl->annuler((int) $id, jourDuFormulaire());
+    } catch (\Exception $e) {
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => $e->getMessage(),
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée.',
+        ],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Pénalité', ar($resultat['penalite'])],
+                ['Remboursement', ar($resultat['remboursement'])],
+                ['Reste dû', ar($resultat['reste_du'])],
+            ],
+            'detail' => [],
+            'reservable' => false,
+        ],
+    ]);
+});
+
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $reservation = new Reservation(Base::ouvrir());
+
+    $resultat = $reservation->reserver(
+        $saisie,
+        jourDuFormulaire()
+    );
+
+    if ($resultat['erreurs']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Réservation refusée.',
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation n°'
+                . $resultat['id']
+                . ' enregistrée.',
+        ],
     ]);
 });
 

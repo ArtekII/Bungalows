@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows;
@@ -43,5 +44,10 @@ final class Dates
             $liste[] = $n;
         }
         return $liste;
+    }
+
+    public static function moisJour(string $date): string
+    {
+        return self::lire($date)->format('m-d');
     }
 }

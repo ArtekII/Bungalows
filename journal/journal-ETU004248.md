@@ -21,6 +21,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 12:50 | 1 | Methode de disponibilite | c7afe54 |  | Oublie de test |
 | 2 | 13:02 | 1 | Creation de test de disponibilite | 31dad0a| Ok : bungalow, 2027-01-13 -> 2027-01-15  | |
 | 3 | 13:29 | 1 | Integration de disponibilite() | 50287c1 | Test avec devis.sh Ok | Modification necessaire |
+| 4 | 14:45 | 3 | Ajout du calcul d'annulation et test | f780b03 | Ok : Hors saison et haute saison | |
+| 5 | 15:08 | 3 | Finalisation de l'annulation | d33f539 | Limite | |
+| 6 | 15:27 | 3 | Ajout du reservation | 8d76a4d | Enregistrement et refus de reservation | Confusion entre controleur et modele |
+| 7 | 15:35 | 3 | Ajout du script d'occurence | 146ef39 | `php concurrence.php` | ecriture du code pas faisable sans IA personellement |
+
 
 ## Relectures croisées
 
@@ -28,14 +33,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+| 1 | e8eacca | Structure un peu difficile a adapter (requete un sql dans "Controleur") | 50287c1 |
+| 2 | 2fde2b0 | Definition des jours static | Aucune modification |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | 50287c1 |
 | 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | 8d76a4d | 
