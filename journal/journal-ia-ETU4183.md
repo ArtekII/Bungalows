@@ -19,9 +19,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Claude et Codex | Donne moi la fonction vérifier pour vérifier ces points | Modifiée( db obtenu à partir du construct passé) | Ajout du construct , suppression de l'affectation du db dans le controller et passage du db de l'index vers le controller | Données curl | `a1b2c3d` |
-| 1 | |11h54 |Fichier devis.sh pour simuler un utilisataeur et tester  | gardée tel quel | Aucune | Execution du script et vérification des réponses|  535d68f|
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 |11h54 |Claude |Fichier devis.sh pour simuler un utilisataeur et tester  | gardée tel quel | Aucune | Execution du script et vérification des réponses|  535d68f|
+| 2 | 12h24|Claude | Création de tarif.php qui vérifie Cela[contexte déja instauré]| Modifié| ajout de saisons et nuit(), et saison() | | |
+| 3 | 12h55|Claude |Création de scripts/test/Tarif.php |Gardé |Aucunes |Execution du script et vérification du résultat | |
 
 ## Bilan personnel (trois à cinq lignes)
 

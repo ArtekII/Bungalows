@@ -49,6 +49,11 @@ function demande(): array
         'enfants' => (int) $d->enfants,
     ];
 }
+    
+function ar(int $n): string
+{
+    return number_format($n, 0, '', ' ') . ' Ar';
+}
 
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
@@ -57,21 +62,44 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
+
 Flight::route('POST /devis', function () {
     $saisie = demande();
-    $jour   = jourDuFormulaire();
+    $jour = jourDuFormulaire();
+    $ctrl = new ControleurDevis(Base::ouvrir());
 
-    $refus = (new ControleurDevis(Base::ouvrir()))->verifier($saisie, $jour);
+    $refus = $ctrl->verifier($saisie, $jour);
+    if ($refus) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $refus],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée'],
+        ]);
+        return;
+    }
 
+    $d = $ctrl->devis($saisie, $jour);
     page([
-        'saisie'   => $saisie,
-        'resultat' => ['erreurs' => $refus],
-        'message'  => $refus
-            ? ['type' => 'erreur', 'texte' => 'Demande refusée']
-            : ['type' => 'ok',     'texte' => 'Demande acceptable'],
+        'saisie' => $saisie,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Nombre de nuits', (string) $d['nb']],
+                ['Sous-total des nuits', ar($d['sous_total'])],
+                ['Remise (' . $d['type_remise'] . ' ' . $d['pourcentage'] . ' %)', '- ' . ar($d['remise'])],
+                ['Net (nuits après remise)', ar($d['net'])],
+                ['Taxe de séjour (payée sur place)', ar($d['taxe'])],
+                ['Total', ar($d['total'])],
+                ['Acompte à payer en ligne', ar($d['acompte'])],
+            ],
+            'detail' => array_map(fn($l) => [$l[0], ar($l[1])], $d['detail']),
+            'reservable' => true,
+        ],
+        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
     ]);
 });
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
