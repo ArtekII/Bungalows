@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Bungalows\Models;
+namespace Bungalows\Controllers;
 use DateTimeImmutable;
 use DateTimeZone;
 
@@ -34,9 +34,27 @@ final class Tarif
     /** R6 : prix d'une nuit, arrondi à l'ariary le plus proche (0,5 vers le haut). */
     public static function prixNuit(int $base, string $nuit): int
     {
-        $jourSemaine = (new DateTimeImmutable($nuit, new DateTimeZone('UTC')))->format('N'); // 5 = ven, 6 = sam
-        $weekend = in_array($jourSemaine, ['5', '6'], true) ? 120 : 100;
+        $weekend = self::estWeekend($nuit) ? 120 : 100;
         return intdiv($base * self::saison($nuit) * $weekend + 5000, 10000);
+    }
+
+    public static function estWeekend(string $nuit): bool
+    {
+        return in_array((new DateTimeImmutable($nuit, new DateTimeZone('UTC')))->format('N'), ['5', '6'], true);
+    }
+
+    public static function nomJour(string $nuit): string
+    {
+        $noms = [
+            '1' => 'lundi',
+            '2' => 'mardi',
+            '3' => 'mercredi',
+            '4' => 'jeudi',
+            '5' => 'vendredi',
+            '6' => 'samedi',
+            '7' => 'dimanche'
+        ];
+        return $noms[(new DateTimeImmutable($nuit, new DateTimeZone('UTC')))->format('N')];
     }
 
     /** R7 : séjour minimal. */
@@ -66,7 +84,7 @@ final class Tarif
         $haute = false;
         foreach ($nuits as $n) {
             $prix = self::prixNuit($base, $n);
-            $detail[] = [$n, $prix];
+            $detail[] = [$n, $prix, self::saison($n), self::estWeekend($n)];
             $sousTotal += $prix;
             if (self::saison($n) === 150) {
                 $haute = true;
@@ -97,9 +115,16 @@ final class Tarif
             : min($net, intdiv($net * 30 + 99999, 100000) * 1000);
 
         return [
-            'nb' => $nb, 'detail' => $detail, 'sous_total' => $sousTotal,
-            'pourcentage' => $pct, 'type_remise' => $type, 'remise' => $remise,
-            'net' => $net, 'taxe' => $taxe, 'total' => $net + $taxe, 'acompte' => $acompte,
+            'nb' => $nb,
+            'detail' => $detail,
+            'sous_total' => $sousTotal,
+            'pourcentage' => $pct,
+            'type_remise' => $type,
+            'remise' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $net + $taxe,
+            'acompte' => $acompte,
         ];
     }
 }

@@ -10,6 +10,7 @@ Flight::set('flight.handle_errors', false);
 
 use Bungalows\Base;
 use Bungalows\Controllers\ControleurDevis;
+use Bungalows\Controllers\Tarif;
 
 date_default_timezone_set('Indian/Antananarivo');
 
@@ -87,13 +88,19 @@ Flight::route('POST /devis', function () {
             'lignes' => [
                 ['Nombre de nuits', (string) $d['nb']],
                 ['Sous-total des nuits', ar($d['sous_total'])],
-                ['Remise (' . $d['type_remise'] . ' ' . $d['pourcentage'] . ' %)', '- ' . ar($d['remise'])],
+                $d['pourcentage'] > 0
+                    ? ['Remise ' . $d['type_remise'] . ' (' . $d['pourcentage'] . ' %)', '- ' . ar($d['remise'])]
+                    : ['Remise', 'aucune'],
                 ['Net (nuits après remise)', ar($d['net'])],
                 ['Taxe de séjour (payée sur place)', ar($d['taxe'])],
                 ['Total', ar($d['total'])],
                 ['Acompte à payer en ligne', ar($d['acompte'])],
             ],
-            'detail' => array_map(fn($l) => [$l[0], ar($l[1])], $d['detail']),
+            'detail' => array_map(fn ($l) => [
+                $l[0] . ' · ' . Tarif::nomJour($l[0]) . ' · saison ' . $l[2] . ' %'
+                    . ($l[3] ? ' · week-end +20 %' : ''),
+                ar($l[1]),
+            ], $d['detail']),
             'reservable' => true,
         ],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
