@@ -6,14 +6,14 @@ use Bungalows\Dates;
 
 final class Annulation
 {
-    public static function calculAnnulation(string $dateArrivee, string $dateAnnulation, int $montantNet, int $montantVerser): array
+    public static function calculAnnulation(string $arrivee, string $annulation, int $net, int $verse): array
     {
         $nbrJour = (int) date_diff(
-            date_create($dateAnnulation),
-            date_create($dateArrivee)
+            date_create($annulation),
+            date_create($arrivee)
         )->format('%r%a');
 
-        $moisJour = Dates::moisJour($dateArrivee);
+        $moisJour = Dates::moisJour($arrivee);
 
         $enHauteSaison =
             ($moisJour >= '07-15' && $moisJour <= '09-15')
@@ -33,7 +33,7 @@ final class Annulation
         }
 
         $penalite = (int) round(
-            $montantNet * $pourcentage / 100,
+            $net * $pourcentage / 100,
             0,
             PHP_ROUND_HALF_UP
         );
@@ -41,8 +41,8 @@ final class Annulation
         return [
             'pourcentage' => $pourcentage,
             'penalite' => $penalite,
-            'remboursement' => max(0, $montantVerser - $penalite),
-            'reste_du' => max(0, $penalite - $montantVerser),
+            'remboursement' => max(0, $verse - $penalite),
+            'reste_du' => max(0, $penalite - $verse),
         ];
     }
 }

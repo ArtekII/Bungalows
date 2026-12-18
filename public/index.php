@@ -12,6 +12,7 @@ Flight::set('flight.handle_errors', false);
 use Bungalows\Base;
 use Bungalows\Controllers\ControleurDevis;
 use Bungalows\Controllers\Tarif;
+use Bungalows\Controllers\ControleurAnnulation;
 
 date_default_timezone_set('Indian/Antananarivo');
 
@@ -105,6 +106,39 @@ Flight::route('POST /devis', function () {
             'reservable' => true,
         ],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $ctrl = new ControleurAnnulation(Base::ouvrir());
+
+    try {
+        $resultat = $ctrl->annuler((int) $id, jourDuFormulaire());
+    } catch (\Exception $e) {
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => $e->getMessage(),
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée.',
+        ],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Pénalité', ar($resultat['penalite'])],
+                ['Remboursement', ar($resultat['remboursement'])],
+                ['Reste dû', ar($resultat['reste_du'])],
+            ],
+            'detail' => [],
+            'reservable' => false,
+        ],
     ]);
 });
 

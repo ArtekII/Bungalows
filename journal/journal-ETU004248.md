@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 12:50 | 1 | Methode de disponibilite | c7afe54 |  | Oublie de test |
 | 2 | 13:02 | 1 | Creation de test de disponibilite | 31dad0a| Ok : bungalow, 2027-01-13 -> 2027-01-15  | |
 | 3 | 13:29 | 1 | Integration de disponibilite() | 50287c1 | Test avec devis.sh Ok | Modification necessaire |
+| 4 | 14:45 | 3 | Ajout du calcul d'annulation et test | f780b03 | Ok : Hors saison et haute saison | |
 
 ## Relectures croisées
 

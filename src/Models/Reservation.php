@@ -4,6 +4,8 @@ namespace Bungalows\Models;
 
 use PDO;
 
+use Bungalows\Utils\Annulation;
+
 final class Reservation
 {
     public function __construct(private PDO $db) {}
@@ -23,5 +25,47 @@ final class Reservation
         ]);
 
         return $stmt->fetchColumn() == 0;
+    }
+
+    public function annulation(int $idReservation, string $dateAnnulation): array
+    {
+        $stmt = $this->db->prepare('SELECT arrivee, depart,  statut, net, verse FROM reservation WHERE id = :id');
+        $stmt->execute([':id' => $idReservation]);
+        $reservation = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$reservation) {
+            throw new \Exception('Réservation introuvable');
+        }
+        if ($reservation['statut'] === 'ANNULEE') {
+            throw new \Exception('Réservation déjà annulée');
+        }
+
+        if ($dateAnnulation >= $reservation['depart']) {
+            throw new \Exception('Impossible d’annuler un séjour terminé');
+        }
+
+        $resultat = Annulation::calculAnnulation(
+            $reservation['arrivee'],
+            $dateAnnulation,
+            (int) $reservation['net'],
+            (int) $reservation['verse']
+        );
+
+        $stmt = $this->db->prepare(
+            "UPDATE reservation SET statut = 'ANNULEE',
+         annulee_le = :dateAnnulation,
+         penalite = :penalite,
+         remboursement = :remboursement
+        WHERE id = :id"
+        );
+
+        $stmt->execute([
+            ':dateAnnulation' => $dateAnnulation,
+            ':penalite' => $resultat['penalite'],
+            ':remboursement' => $resultat['remboursement'],
+            ':id' => $idReservation,
+        ]);
+
+        return $resultat;
     }
 }
