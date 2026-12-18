@@ -5,7 +5,6 @@ namespace Bungalows\Controllers;
 use DateTimeImmutable;
 use DateTimeZone;
 use PDO;
-use Bungalows\Models\Tarif;
 
 final class ControleurDevis
 {
