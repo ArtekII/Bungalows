@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-URL=http://localhost:8080/devis
+URL=http://localhost:8000/devis
 
 # t "texte attendu" bungalow arrivee depart adultes enfants [jour]
 t() {
