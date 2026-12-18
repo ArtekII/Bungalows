@@ -166,12 +166,14 @@ Avant de coder, complétez ce tableau à la main :
 
 | Période 1 | Période 2 | Chevauchement ? |
 |---|---|---|
-| 10 → 14 janvier | 14 → 16 janvier | |
-| 10 → 14 janvier | 13 → 15 janvier | |
-| 10 → 20 janvier | 12 → 13 janvier | |
-| 10 → 12 janvier | 10 → 12 janvier | |
+| 10 → 14 janvier | 14 → 16 janvier | Non |
+| 10 → 14 janvier | 13 → 15 janvier | Oui |
+| 10 → 20 janvier | 12 → 13 janvier | Oui |
+| 10 → 12 janvier | 10 → 12 janvier | Oui |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
+
+- La condition unique qui couvre les 4 cas est `AND (arrivee < :depart AND depart > :arrivee)`
 
 ## Jeux d'essai
 
@@ -196,6 +198,8 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+
+- La disponibilite doit accepter une arrivee le jour d'un depart car le jour de depart d'un autre reservation ne compte pas comme une nuit, ce qui veut dire que la prochaine reservation peut y rester la nuit. Par exemple, un client quitte son bungalow le 14 janvier matin, un autre client peut alors s'y installer l'apres midi et y passer la nuit du 14 au 16. Les deux sejours ne partagent pas la meme nuit.
 
 ---
 
