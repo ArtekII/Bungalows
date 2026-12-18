@@ -21,9 +21,12 @@ Ajout du contrôle de capacité.
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | (exemple) 18/12 10h50 | 1 | Contrôle de capacité (R3) | a1b2c3d | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 11h10 |1 |niveau1-1, verifier()[R1, R3, R4] |535d68f |Tar | fini|
-| 2 | 18/12 12h24| 2|niveau2-1 |Création du modele Tarif.php, continuer le routes= |4b59212 | |
+| 1 | 18/12 11h10 |1 |niveau1-1, verifier()[R1, R3, R4] |535d68f |devis.sh | fini|
+| 2 | 18/12 12h24| 2|niveau2-1 ;Création du modele Tarif.php, continuer le route| 4b59212| curl|fini |
 | 3 | 18/12 13:37|2 | Résolution de conflits github| | | |
+| 4 | 18/12 14:02|2 | niveau2-2 ; Création des fonctions nuits(),saison(),prixNuit(),estWeekend(),sejourMinimal()| 3e60c6a| Test scenario| fini|
+| 5| 18/12 14:14|2 | niveau2-3 adaptation de la fonction devis| 3e60c6a| Test scenario| fini|
+
 
 
 ## Relectures croisées
