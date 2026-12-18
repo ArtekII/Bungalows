@@ -34,7 +34,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | e8eacca | Structure un peu difficile a adapter (requete un sql dans "Controleur") | 50287c1 |
-| 2 | 2fde2b0 | | |
+| 2 | 2fde2b0 | Definition des jours static | Aucune modification |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -43,4 +43,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` | 50287c1 |
 | 2 | `niveau-2` | |
-| 3 | `niveau-3` |  | 
+| 3 | `niveau-3` | 8d76a4d | 
