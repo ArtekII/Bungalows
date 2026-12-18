@@ -25,6 +25,7 @@ Ajout du contrôle de capacité.
 | 2 | 18/12 12h24| 2|niveau2-1 |Création du modele Tarif.php, continuer le routes= |4b59212 | |
 | 3 | 18/12 13:37|2 | Résolution de conflits github| | | |
 
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
