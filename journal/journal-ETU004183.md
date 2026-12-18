@@ -25,7 +25,7 @@ Ajout du contrôle de capacité.
 | 2 | 18/12 12h24| 2|niveau2-1 ;Création du modele Tarif.php, continuer le route| 4b59212| curl|fini |
 | 3 | 18/12 13:37|2 | Résolution de conflits github| | | |
 | 4 | 18/12 14:02|2 | niveau2-2 ; Création des fonctions nuits(),saison(),prixNuit(),estWeekend(),sejourMinimal()| 3e60c6a| Test scenario| fini|
-| 5| 18/12 14:14|2 | niveau2-3 adaptation de la fonction devis| 3e60c6a| Test scenario| fini|
+| 5| 18/12 14:14|2 | niveau2-3 adaptation de la fonction devis| fff74e8| Test scenario| fini|
 
 
 
@@ -35,14 +35,17 @@ Ajout du contrôle de capacité.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | c7afe54| Proposition de création de view car on gère deux requêtes dans la fonction | |
+| 3 | f780b03| trop de bloc if-else | |
+| 3 | 8d76a4d| instantiation d'un controlleur dans le modèle | |
+| 4 | 146f39| Aucune | |
+
+
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | niveau-1 | |
-| 2 | niveau-2 | |
+| 1 | niveau-1 | 
+| 2 | niveau-2 | fff74e8| |
 | 3 | niveau-3 | |

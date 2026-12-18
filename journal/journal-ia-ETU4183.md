@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** Andrianarijaona i Aina Hendrinosoa
+**Numéro étudiant :** ETU4183
+**Binôme avec :** Favre Vinod (ETU4248)
 
 ## Règle
 
@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 12h24|Claude | Création de tarif.php qui vérifie Cela[contexte déja instauré]| Modifié| ajout de saisons et nuit(), et saison() | scripts/Taris.php| e8eacca|
 | 3 | 12h55|Claude |Création de scripts/test/Tarif.php |Gardé |Aucunes |Execution du script et vérification du résultat | 4b59212|
 | 4 |  13h50 | Claude  | Adapte moi la fonction devis pour suivre ces nouvelles règles[contexte déja instauré] | Modifiée | Ajout des fonctions nuits() et saisons dans Controllers/Tarif| Données curl | 3e60c6a |
+| 5 |  14h14 | Claude  | Adapte moi la fonction devis pour suivre ces nouvelles règles[R9] et donne moi des nouvelles données pour devis.sh| Modifiée | Implémentation du bout de code donné dans devis()| Test scenarion | fff74e8 |
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -30,7 +31,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 2. Une chose comprise grâce à elle :
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
 
+L'IA s'est trompée sur le traitement de dates, il n'a pas respecté les normes déja instaurées dans le projet . Grâce à elle j'ai un peu plus compris le principe de curl. Une règle que je sais expliquer sans elle c'est R1
+
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [ X ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ X ] Je peux expliquer l'ensemble du code livré.
