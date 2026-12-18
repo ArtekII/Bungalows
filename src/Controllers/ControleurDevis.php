@@ -1,16 +1,22 @@
 <?php
+
 declare(strict_types=1);
+
 namespace Bungalows\Controllers;
 
 use DateTimeImmutable;
 use DateTimeZone;
 use PDO;
 use Bungalows\Models\Tarif;
+use Bungalows\Models\Reservation;
 
 final class ControleurDevis
 {
+    private Reservation $reservation;
+
     public function __construct(private PDO $db)
     {
+        $this->reservation = new Reservation($this->db);
     }
 
     /** @return string[] liste des refus ; vide = demande acceptable */
@@ -77,16 +83,8 @@ final class ControleurDevis
         }
 
         // R2 : réservations CONFIRMEE + fermetures, une seule requête
-        $st = $this->db->prepare(
-            "SELECT
-               (SELECT COUNT(*) FROM reservation
-                 WHERE id_bungalow = :b AND statut = 'CONFIRMEE'
-                   AND arrivee < :d AND depart > :a)
-             + (SELECT COUNT(*) FROM fermeture
-                 WHERE id_bungalow = :b AND debut < :d AND fin > :a)"
-        );
-        $st->execute([':b' => $saisie['id_bungalow'], ':a' => $arrivee, ':d' => $depart]);
-        if ((int) $st->fetchColumn() > 0) {
+
+        if ($this->reservation->disponibilite($saisie['id_bungalow'], $arrivee, $depart) === false) {
             $refus[] = 'Le bungalow n\'est pas disponible sur ces nuits (réservation existante ou fermeture).';
         }
 
