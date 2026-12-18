@@ -32,3 +32,12 @@ t "Demande acceptable"  1 2027-05-10 2027-05-12 1 2
 t "au moins un adulte"  1 2027-05-10 2027-05-12 0 0
 t "Demande acceptable"  3 2027-06-01 2027-07-01 2 0    # 30 nuits
 t "30 nuits"            3 2027-06-01 2027-07-02 2 0    # 31 nuits
+
+
+# R9 : fidélité selon la date du jour
+t "aucune"             3 2027-02-16 2027-02-20 2 0 2025-11-05 faly@exemple.mg
+t "fidélité (5 %)"     3 2027-02-16 2027-02-20 2 0 2025-11-06 faly@exemple.mg
+t "997 500"            3 2027-02-16 2027-02-20 2 0 2026-09-09 faly@exemple.mg
+t "fidélité (8 %)"     3 2027-02-16 2027-02-20 2 0 2026-09-10 faly@exemple.mg
+t "fidélité (8 %)"     3 2027-02-16 2027-02-20 2 0 2026-12-18 "  FALY@Exemple.MG "
+t "aucune"             1 2027-05-10 2027-05-12 2 0 2026-12-18 rasoa@exemple.mg
