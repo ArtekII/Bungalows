@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Validation (R1, R3, R4) | Disponibilite (R2) |
 | 2 | | |
-| 3 | | |
+| 3 | Etape 1 - 3  | |
 
 ## Architecture choisie
 
@@ -19,9 +19,13 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Cas limites repérés (au moins 5)
 
-| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
-|---|---|---|---|---|
-| 1 | | | | |
+| Exigence | Cas limite | Décision attendue | Comment vérifier |
+|---|---|---|---|
+| R13 | Annulation exactement 14 jours avant une arrivée hors haute saison | Aucune pénalité | Réservation de Rakoto du 10 janvier 2027, annulée le 27 décembre 2026 : pénalité 0 Ar, remboursement 137 000 Ar, reste dû 0 Ar. |
+| R13 | Annulation exactement 7 jours avant une arrivée hors haute saison | Pénalité de 30 % du net | Même réservation, annulée le 3 janvier 2027 : pénalité 136 800 Ar, remboursement 200 Ar, reste dû 0 Ar. |
+| R14 | Annulation exactement 28 jours avant une arrivée en haute saison | Aucune pénalité : seuil doublé | Arrivée le 10 août 2027, annulation le 13 juillet 2027 : pénalité 0 Ar. |
+| Refus d’annulation | Nouvelle tentative sur une réservation déjà annulée | Refus sans modifier les montants enregistrés | Annuler une réservation, puis tenter de l’annuler à nouveau : message « Réservation déjà annulée ». |
+| Refus d’annulation | Date d’annulation égale au départ | Refus : séjour terminé | Pour un départ le 14 janvier 2027, simuler cette même date et tenter l’annulation : message de refus et réservation inchangée. |
 
 ## Table de décision de l'annulation
 

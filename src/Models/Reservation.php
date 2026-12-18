@@ -5,6 +5,7 @@ namespace Bungalows\Models;
 use PDO;
 
 use Bungalows\Utils\Annulation;
+use Bungalows\Controllers\ControleurDevis;
 
 final class Reservation
 {
@@ -67,5 +68,80 @@ final class Reservation
         ]);
 
         return $resultat;
+    }
+
+    public function reserver(array $saisie, string $jour): array
+    {
+        $this->db->exec('BEGIN IMMEDIATE');
+
+        try {
+            $controleur = new ControleurDevis($this->db);
+            $refus = $controleur->verifier($saisie, $jour);
+
+            if ($refus) {
+                $this->db->exec('ROLLBACK');
+
+                return ['erreurs' => $refus];
+            }
+
+            $devis = $controleur->devis($saisie, $jour);
+
+            $stmt = $this->db->prepare(
+                "INSERT INTO reservation (
+                id_bungalow,
+                nom_client,
+                email,
+                arrivee,
+                depart,
+                adultes,
+                enfants,
+                statut,
+                net,
+                taxe,
+                verse,
+                cree_le
+            ) VALUES (
+                :idBungalow,
+                :nomClient,
+                :email,
+                :arrivee,
+                :depart,
+                :adultes,
+                :enfants,
+                'CONFIRMEE',
+                :net,
+                :taxe,
+                :verse,
+                :creeLe
+            )"
+            );
+
+            $stmt->execute([
+                ':idBungalow' => $saisie['id_bungalow'],
+                ':nomClient' => trim($saisie['nom_client']),
+                ':email' => strtolower(trim($saisie['email'])),
+                ':arrivee' => trim($saisie['arrivee']),
+                ':depart' => trim($saisie['depart']),
+                ':adultes' => $saisie['adultes'],
+                ':enfants' => $saisie['enfants'],
+                ':net' => $devis['net'],
+                ':taxe' => $devis['taxe'],
+                ':verse' => $devis['acompte'],
+                ':creeLe' => $jour,
+            ]);
+
+            $id = (int) $this->db->lastInsertId();
+
+            $this->db->exec('COMMIT');
+
+            return [
+                'erreurs' => [],
+                'id' => $id,
+                'devis' => $devis,
+            ];
+        } catch (\Throwable $e) {
+            $this->db->exec('ROLLBACK');
+            throw $e;
+        }
     }
 }

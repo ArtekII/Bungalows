@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 12:56 | ChatGPT | Code php de test de disponibilite | gardee |  | | |
 | 3 | 13:20 | ChatGPT | Ce qu'il faut modifier pour integrer la methode qui verifie la disponibilite | modifiee |Changement de la connexion a la base pour le model et test | | 50287c1 |
 | 4 | 14:24 | ChatGPT | Verification d'annulation de reservation et test | modifiee | Calcul de nombre de jour, verification haute saison, verification date | f780b03 |
+| 5 | 15:18 | ChatGPT | Verification de reservation | modifiee | Appel au controleur, ajout de colonne manquant | |
 
 
 

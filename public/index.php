@@ -13,6 +13,7 @@ use Bungalows\Base;
 use Bungalows\Controllers\ControleurDevis;
 use Bungalows\Controllers\Tarif;
 use Bungalows\Controllers\ControleurAnnulation;
+use Bungalows\Models\Reservation;
 
 date_default_timezone_set('Indian/Antananarivo');
 
@@ -138,6 +139,43 @@ Flight::route('POST /annuler/@id', function ($id) {
             ],
             'detail' => [],
             'reservable' => false,
+        ],
+    ]);
+});
+
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $reservation = new Reservation(Base::ouvrir());
+
+    $resultat = $reservation->reserver(
+        $saisie,
+        jourDuFormulaire()
+    );
+
+    if ($resultat['erreurs']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Réservation refusée.',
+            ],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation n°'
+                . $resultat['id']
+                . ' enregistrée.',
         ],
     ]);
 });
