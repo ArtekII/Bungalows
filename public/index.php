@@ -4,8 +4,15 @@ declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+Flight::set('flight.handle_errors', false);
+
 
 use Bungalows\Base;
+use Bungalows\Controllers\ControleurDevis;
+
+date_default_timezone_set('Indian/Antananarivo');
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -42,6 +49,11 @@ function demande(): array
         'adultes' => (int) $d->adultes,
         'enfants' => (int) $d->enfants,
     ];
+}
+    
+function ar(int $n): string
+{
+    return number_format($n, 0, '', ' ') . ' Ar';
 }
 
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
