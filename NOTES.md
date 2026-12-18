@@ -1,19 +1,21 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Vinod FAVRE (ETU004248) et Andrianarijaona i Aina Hendrinosoa (ETU004183)
+**Groupe / classe :** Groupe B
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | Validation (R1, R3, R4) | Disponibilite (R2) |
 | 2 | | |
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+
+`Models/Reservation.php` pour communiquer avec la base en utilisant `Base.php` 
 
 ## Cas limites repérés (au moins 5)
 
@@ -29,8 +31,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. La condition unique qui couvre les 4 cas est `AND (arrivee < :depart AND depart > :arrivee)`
+2. La disponibilite doit accepter une arrivee le jour d'un depart car le jour de depart d'un autre reservation ne compte pas comme une nuit, ce qui veut dire que la prochaine reservation peut y rester la nuit. Par exemple, un client quitte son bungalow le 14 janvier matin, un autre client peut alors s'y installer l'apres midi et y passer la nuit du 14 au 16. Les deux sejours ne partagent pas la meme nuit.
+3. 
 
 ## Bogue le plus instructif
 
