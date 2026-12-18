@@ -2,9 +2,11 @@
 
 require __DIR__ . '/../../vendor/autoload.php';
 
+use Bungalows\Base;
 use Bungalows\Models\Reservation;
 
-$reservation = new Reservation(0, '', '', '', '', 0, 0);
+$db = Base::ouvrir();
+$reservation = new Reservation($db);
 
 $cas = [
     // Bungalow, arrivée, départ, disponibilité attendue
